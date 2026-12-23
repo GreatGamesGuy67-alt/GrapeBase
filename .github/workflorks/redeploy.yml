@@ -1,0 +1,50 @@
+# Save this file as: .github/workflows/manual-redeploy.yml
+name: Manual GitHub Pages Redeploy
+
+on:
+  # Triggers ONLY when manually run from the GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      deploy_reason:
+        description: 'Reason for manual redeploy (optional)'
+        required: false
+        default: 'Manual recovery redeploy'
+        type: string
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log deployment reason
+        run: echo "Starting manual redeploy. Reason - ${{ github.event.inputs.deploy_reason }}"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload entire site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Uploads the root directory (index.html, site.html, app.js, sw.js, manifest.json, style.css, etc.)
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
