@@ -1,1 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GGG67 API Storefront — Encrypted JSON Pool Storage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <header>
+    <div class="badge">AES-Encrypted JSON Storage API</div>
+    <h1>GGG67 Backend Pool Storefront</h1>
+    <p>Request a 16-letter API key locked to your domain(s) with encrypted cloud JSON storage and RESTful GET, POST, PATCH, and DELETE endpoints.</p>
+    <div class="pricing-banner">
+      <div class="price-pill"><strong>$5.00</strong> One-Time API Key Setup</div>
+      <div class="price-pill"><strong>$0.50 / day</strong> Active Usage Rate</div>
+      <div class="price-pill"><strong>16-Letter</strong> Domain-Locked Keys</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Mode Switcher -->
+    <div class="mode-tabs">
+      <button type="button" class="tab-btn active" id="tabRequestBtn" onclick="switchTab('request')">
+        Request New API Key
+      </button>
+      <button type="button" class="tab-btn" id="tabLoginBtn" onclick="switchTab('login')">
+        User Login &amp; Request Status
+      </button>
+    </div>
+
+    <!-- PANEL 1: REQUEST NEW API KEY -->
+    <div id="requestView" class="view-panel active">
+      <h2 class="section-title">1. Choose Your Storage Tier</h2>
+      <div class="tiers-grid" id="tiersGrid">
+        <div class="tier-card selected" data-tier="basic">
+          <div class="tier-check">✓</div>
+          <div>
+            <div class="tier-name">Basic</div>
+            <div class="tier-storage">10 MB</div>
+          </div>
+          <div class="tier-desc">Ideal for lightweight game saves, config flags, and leaderboards.</div>
+        </div>
+
+        <div class="tier-card" data-tier="plus">
+          <div class="tier-check">✓</div>
+          <div>
+            <div class="tier-name">Plus</div>
+            <div class="tier-storage">20 MB</div>
+          </div>
+          <div class="tier-desc">Great for multi-file player profiles and inventory pools.</div>
+        </div>
+
+        <div class="tier-card" data-tier="pro">
+          <div class="tier-check">✓</div>
+          <div>
+            <div class="tier-name">Pro</div>
+            <div class="tier-storage">35 MB</div>
+          </div>
+          <div class="tier-desc">Expanded storage for active web apps and larger JSON datasets.</div>
+        </div>
+
+        <div class="tier-card" data-tier="bitch">
+          <div class="tier-check">✓</div>
+          <div>
+            <div class="tier-name">Bitch</div>
+            <div class="tier-storage">50 MB</div>
+          </div>
+          <div class="tier-desc">High-capacity JSON storage pool for heavy game state data.</div>
+        </div>
+
+        <div class="tier-card" data-tier="max">
+          <div class="tier-check">✓</div>
+          <div>
+            <div class="tier-name">Max</div>
+            <div class="tier-storage">80 MB</div>
+          </div>
+          <div class="tier-desc">Maximum commercial storage capacity for large-scale projects.</div>
+        </div>
+      </div>
+
+      <div class="layout-split">
+        <!-- Left: Request Form -->
+        <div class="card">
+          <h2 class="section-title">2. Create Account &amp; Generate 16-Letter Key</h2>
+          <form id="keyRequestForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="buyerInput">Username / Pool Name *</label>
+                <input type="text" id="buyerInput" placeholder="e.g. cooldev99" required />
+                <span class="hint">Your login username &amp; <code>/Pools/&lt;user&gt;/</code> folder.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="passwordInput">Account Password *</label>
+                <input type="password" id="passwordInput" placeholder="Create a password" required minlength="6" />
+                <span class="hint">Used to log in and check if your key was approved.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Auto-Generated 16-Letter API Key (Attached to Request)</label>
+              <div class="key-preview-box">
+                <span id="generatedKeyDisplay">Generating...</span>
+                <button type="button" class="regen-btn" onclick="refreshGeneratedKey()">Regenerate Key</button>
+              </div>
+              <span class="hint">Generated via <code>window.crypto</code> (with <code>Math.random</code> fallback) and bundled into your request file.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailInput">Contact Email or Discord *</label>
+              <input type="text" id="emailInput" placeholder="e.g. dev@example.com or @username" required />
+            </div>
+
+            <div class="form-group">
+              <label for="domainsInput">Allowed Domain(s) *</label>
+              <textarea id="domainsInput" placeholder="https://yourname.github.io&#10;https://www.yourdomain.com" required></textarea>
+              <span class="hint">Enter one domain URL per line (or comma-separated). Only these origins can use your key.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="creditSelect">Prepaid Daily Usage Credit ($0.50/active day)</label>
+              <select id="creditSelect">
+                <option value="5">+$5.00 Credit (10 Active Days) — $10.00 Total</option>
+                <option value="10" selected>+$10.00 Credit (20 Active Days) — $15.00 Total</option>
+                <option value="15">+$15.00 Credit (30 Active Days) — $20.00 Total</option>
+                <option value="30">+$30.00 Credit (60 Active Days) — $35.00 Total</option>
+              </select>
+              <span class="hint">Includes the $5.00 one-time API key setup fee plus your starting daily credit balance.</span>
+            </div>
+
+            <div class="total-summary">
+              <span>Due via PayPal ($5.00 Key + Prepaid Credit):</span>
+              <strong id="totalAmountDisplay">$15.00 USD</strong>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              Submit Request &amp; Pay via PayPal (<span id="selectedTierLabel">BASIC — 10 MB</span>)
+            </button>
+
+            <div id="statusBox" class="status-box"></div>
+          </form>
+        </div>
+
+        <!-- Right: Security & Quick Integration -->
+        <div class="card">
+          <h2 class="section-title">Included With Every Key</h2>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon">✓</span>
+              <span><strong>Instant Key Generation:</strong> Your 16-letter API key is generated right now and attached to your request.</span>
+            </li>
+            <li>
+              <span class="feature-icon">✓</span>
+              <span><strong>Approval Dashboard:</strong> Log in anytime with your username and password to see if your request is approved or declined.</span>
+            </li>
+            <li>
+              <span class="feature-icon">✓</span>
+              <span><strong>AES Encryption at Rest:</strong> Every JSON file written to your pool is encrypted automatically on disk.</span>
+            </li>
+            <li>
+              <span class="feature-icon">✓</span>
+              <span><strong>Strict Domain Lock:</strong> Requests from unauthorized websites are blocked automatically.</span>
+            </li>
+          </ul>
+
+          <h3 class="code-heading">Example Client Request</h3>
+          <pre><code>fetch("https://GGG67A0backend0service.pythonanywhere.com/Pools/youruser/save.json", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-API-Key": "YourSixteenLetterKey"
+  },
+  body: JSON.stringify({ level: 5, coins: 250 })
+});</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: USER LOGIN & STATUS CHECK -->
+    <div id="loginView" class="view-panel">
+      <div class="login-wrapper">
+        <div class="card">
+          <h2 class="section-title">User Login — Check Approval Status</h2>
+          <p class="login-subtext">
+            Sign in with the username and password you created when submitting your API key request.
+          </p>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginUserInput">Username *</label>
+              <input type="text" id="loginUserInput" placeholder="Enter your username" required />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassInput">Password *</label>
+              <input type="password" id="loginPassInput" placeholder="Enter your password" required />
+            </div>
+
+            <button type="submit" class="btn-submit" id="loginBtn">
+              Sign In &amp; Check Request Status
+            </button>
+          </form>
+
+          <div id="loginStatusBox" class="status-box"></div>
+          <div id="decisionContainer"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+Powered By High Tech Backend Servers • Hosted at greatgamesguy67-alt.github.io
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
