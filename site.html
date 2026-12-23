@@ -83,29 +83,29 @@
       <div class="layout-split">
         <!-- Left: Request Form -->
         <div class="card">
-          <h2 class="section-title">2. Create Account &amp; Generate 16-Letter Key</h2>
+          <h2 class="section-title">2. Create Account &amp; Generate API Key</h2>
           <form id="keyRequestForm">
             <div class="form-row">
               <div class="form-group">
                 <label for="buyerInput">Username / Pool Name *</label>
                 <input type="text" id="buyerInput" placeholder="e.g. cooldev99" required />
-                <span class="hint">Your login username &amp; <code>/Pools/&lt;user&gt;/</code> folder.</span>
+                <span class="hint">Your login username &amp; dedicated storage pool identifier.</span>
               </div>
 
               <div class="form-group">
                 <label for="passwordInput">Account Password *</label>
                 <input type="password" id="passwordInput" placeholder="Create a password" required minlength="6" />
-                <span class="hint">Used to log in and check if your key was approved.</span>
+                <span class="hint">Used to sign in and manage your API key status.</span>
               </div>
             </div>
 
             <div class="form-group">
-              <label>Auto-Generated 16-Letter API Key (Attached to Request)</label>
+              <label>Your Generated API Key</label>
               <div class="key-preview-box">
                 <span id="generatedKeyDisplay">Generating...</span>
                 <button type="button" class="regen-btn" onclick="refreshGeneratedKey()">Regenerate Key</button>
               </div>
-              <span class="hint">Generated via <code>window.crypto</code> (with <code>Math.random</code> fallback) and bundled into your request file.</span>
+              <span class="hint">Save this key securely; it will be activated once your request is approved.</span>
             </div>
 
             <div class="form-group">
@@ -115,7 +115,8 @@
 
             <div class="form-group">
               <label for="domainsInput">Allowed Domain(s) *</label>
-              <textarea id="domainsInput" placeholder="https://yourname.github.io&#10;https://www.yourdomain.com" required></textarea>
+              <textarea id="domainsInput" placeholder="https://yourname.github.io
+https://www.yourdomain.com" required></textarea>
               <span class="hint">Enter one domain URL per line (or comma-separated). Only these origins can use your key.</span>
             </div>
 
@@ -149,11 +150,11 @@
           <ul class="feature-list">
             <li>
               <span class="feature-icon">✓</span>
-              <span><strong>Instant Key Generation:</strong> Your 16-letter API key is generated right now and attached to your request.</span>
+              <span><strong>Instant Key Provisioning:</strong> Receive your unique 16-letter API key immediately upon setup.</span>
             </li>
             <li>
               <span class="feature-icon">✓</span>
-              <span><strong>Approval Dashboard:</strong> Log in anytime with your username and password to see if your request is approved or declined.</span>
+              <span><strong>Approval Dashboard:</strong> Log in anytime with your credentials to check your key activation status.</span>
             </li>
             <li>
               <span class="feature-icon">✓</span>
@@ -211,7 +212,7 @@
   </main>
 
   <footer>
-Powered By High Tech Backend Servers • Hosted at greatgamesguy67-alt.github.io
+    Powered By High Tech Backend Servers • Hosted at greatgamesguy67-alt.github.io
   </footer>
 
   <script src="app.js"></script>
